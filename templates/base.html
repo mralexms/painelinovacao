@@ -6,45 +6,50 @@
   <title>{% block title %}IFMA Inova{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
   {% block extra_head %}{% endblock %}
 </head>
 <body class="h-full antialiased">
   <div class="flex min-h-screen">
-    <aside class="w-64 shrink-0 bg-ifma-navy text-slate-200 flex flex-col sticky top-0 h-screen">
+    <aside class="w-64 shrink-0 bg-ifma-navy text-[#c5d0d8] flex flex-col sticky top-0 h-screen">
       <div class="flex items-center gap-3 px-5 py-6 border-b border-white/10">
-        <div class="h-10 w-10 rounded-xl bg-ifma-gold flex items-center justify-center font-display font-extrabold text-lg text-ifma-navy">I</div>
+        <div class="h-10 w-10 rounded-[12px] bg-ifma-green flex items-center justify-center font-display font-extrabold text-lg text-white">I</div>
         <div>
           <p class="font-display font-bold text-white leading-tight">IFMA Inova</p>
-          <p class="text-xs text-slate-400 leading-tight mt-0.5">Estratégia institucional</p>
+          <p class="text-xs text-[#9fb0bd] leading-tight mt-0.5">Estratégia institucional</p>
         </div>
       </div>
-      <nav class="flex-1 px-3 py-4 space-y-1 text-sm overflow-y-auto">
+      <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
         {% for item in nav_items %}
         <a href="{% url item.url_name %}"
-           class="flex items-center gap-3 rounded-lg px-3 py-2.5 font-semibold transition {% if request.resolver_match.view_name == item.url_name %}bg-white text-ifma-navy shadow{% else %}text-slate-300 hover:bg-white/5 hover:text-white{% endif %}">
-          <span class="w-5 text-center text-base">{{ item.icon }}</span>
+           class="flex items-center gap-3 rounded-[10px] px-3 h-[42px] text-sm transition {% if request.resolver_match.view_name == item.url_name or item.namespace and item.namespace == request.resolver_match.namespace %}bg-ifma-green text-white font-semibold{% else %}text-[#c5d0d8] font-medium hover:bg-white/5 hover:text-white{% endif %}">
+          {% include "icons/_nav.html" with icon=item.icon %}
           {{ item.label }}
         </a>
         {% endfor %}
       </nav>
       <div class="border-t border-white/10 px-5 py-4">
         <p class="truncate text-sm text-white">{{ request.user.get_username }}</p>
-        <form method="post" action="{% url 'logout' %}" class="mt-1">
+        <form method="post" action="{% url 'logout' %}" class="mt-1 text-xs">
           {% csrf_token %}
-          <button type="submit" class="text-xs text-slate-400 hover:text-white">Sair</button>
+          <button type="submit" class="text-xs text-[#9fb0bd] hover:text-white">Sair</button>
         </form>
       </div>
     </aside>
     <div class="flex-1 flex flex-col min-w-0">
-      <header class="flex items-center justify-between border-b border-ifma-line bg-white px-10 py-4 sticky top-0 z-10">
-        <p class="text-xs font-bold uppercase tracking-wide text-ifma-muted">{% block eyebrow %}Política de Inovação <span class="text-slate-300 mx-1">/</span> Implementação{% endblock %}</p>
+      <header class="flex items-center justify-between border-b border-ifma-line bg-white/90 backdrop-blur px-10 py-4 sticky top-0 z-10">
+        <p class="text-[13px] text-ifma-muted">{% block eyebrow %}Política de Inovação <span class="text-slate-300 mx-1">/</span> Implementação{% endblock %}</p>
         {% block header_extra %}
-        <p class="text-xs text-ifma-muted bg-ifma-paper px-3 py-2 rounded-lg">Ciclo proposto <strong class="text-ifma-navy ml-1">12 meses</strong></p>
+        <p class="text-[13px] text-ifma-muted bg-white border border-ifma-line px-3.5 py-1.5 rounded-full">Ciclo proposto <strong class="text-ifma-navy ml-1">12 meses</strong></p>
         {% endblock %}
       </header>
       <main class="flex-1 px-10 py-10 max-w-[1480px] w-full mx-auto">
+        {% for message in messages %}
+        <div class="mb-5 flex items-center gap-2 rounded-xl border border-ifma-green/30 bg-ifma-green-soft px-4 py-3 text-sm font-semibold text-ifma-green" role="status">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>{{ message }}
+        </div>
+        {% endfor %}
         {% block content %}{% endblock %}
       </main>
     </div>

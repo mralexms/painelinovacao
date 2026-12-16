@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     "eixos",
     "planos_de_acao",
     "propriedade_intelectual",
+    "prospeccao",
 ]
 
 MIDDLEWARE = [

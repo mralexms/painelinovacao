@@ -1,0 +1,170 @@
+{# Dashboard de controle de projetos — MOCKUP. Contexto: `dash` (config.projetos_mock). Renderizar dentro de {% localize off %}. #}
+<style>
+  .barra-linha:hover .barra-fill { filter: brightness(1.12) }
+</style>
+
+<div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+  <div class="max-w-3xl">
+    <div class="flex flex-wrap items-center gap-2 mb-2">
+      <span class="font-display font-bold text-xs uppercase tracking-[.12em] text-ifma-green">Controle de projetos</span>
+    </div>
+    <h1 class="font-display font-extrabold text-4xl text-ifma-navy tracking-[-0.02em] leading-tight">Painel de projetos</h1>
+    <p class="text-base leading-relaxed text-ifma-muted mt-2">Andamento físico e financeiro da carteira de projetos de inovação, por etapa, eixo, fonte de recurso e situação.</p>
+  </div>
+</div>
+
+{# Indicadores #}
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+  <div class="bg-white border border-ifma-line rounded-2xl p-5">
+    <span class="block text-[13px] font-semibold text-ifma-muted">Projetos em execução</span>
+    <strong class="block text-4xl font-bold tracking-[-0.02em] tabular-nums text-ifma-navy mt-2">{{ dash.kpis.ativos }}</strong>
+    <span class="block text-xs text-ifma-muted mt-1">{{ dash.kpis.atrasados }} com entrega atrasada</span>
+  </div>
+  <div class="bg-white border border-ifma-line rounded-2xl p-5">
+    <span class="block text-[13px] font-semibold text-ifma-muted">Recursos captados</span>
+    <strong class="block text-4xl font-bold tracking-[-0.02em] tabular-nums text-ifma-navy mt-2">{{ dash.kpis.captado }}</strong>
+    <span class="block text-xs text-ifma-muted mt-1">no ciclo, todas as fontes</span>
+  </div>
+  <div class="bg-white border border-ifma-line rounded-2xl p-5">
+    <span class="block text-[13px] font-semibold text-ifma-muted">Execução financeira</span>
+    <strong class="block text-4xl font-bold tracking-[-0.02em] tabular-nums text-ifma-navy mt-2">{{ dash.kpis.execucao_pct }}%</strong>
+    <div class="relative h-1.5 rounded-full bg-ifma-line mt-2" role="img" aria-label="Executado {{ dash.kpis.execucao_pct }}%, planejado até agora {{ dash.kpis.execucao_meta_pct }}%">
+      <div class="h-1.5 rounded-full bg-[#1a7fb5]" style="width:{{ dash.kpis.execucao_pct }}%"></div>
+      <span class="absolute -top-1 -bottom-1 w-0.5 bg-ifma-navy" style="left:{{ dash.kpis.execucao_meta_pct }}%"></span>
+    </div>
+    <span class="block text-xs text-ifma-muted mt-1.5">{{ dash.kpis.executado }} · planejado até agora {{ dash.kpis.execucao_meta_pct }}%</span>
+  </div>
+  <div class="bg-white border border-ifma-line rounded-2xl p-5">
+    <span class="block text-[13px] font-semibold text-ifma-muted">Parceiros externos</span>
+    <strong class="block text-4xl font-bold tracking-[-0.02em] tabular-nums text-ifma-navy mt-2">{{ dash.kpis.parceiros }}</strong>
+    <span class="block text-xs text-ifma-muted mt-1">empresas, poder público e sociedade</span>
+  </div>
+</div>
+
+<div class="flex flex-wrap gap-5 mb-5">
+  {# Saúde da carteira #}
+  <article class="flex-1 min-w-0 bg-white border border-ifma-line rounded-[20px] p-6 grid lg:grid-cols-2 gap-x-10">
+    <div class="flex flex-col">
+    <h2 class="font-display font-bold text-lg text-ifma-navy">Situação dos prazos</h2>
+    <p class="text-[13px] text-ifma-muted mb-5">{{ dash.saude_total }} projetos em execução</p>
+    <div class="flex h-4 gap-0.5 rounded-full overflow-hidden mb-5" role="img" aria-label="{% for s in dash.saude %}{{ s.rotulo }} {{ s.total }}{% if not forloop.last %}, {% endif %}{% endfor %}">
+      {% for s in dash.saude %}<div style="width:{{ s.pct }}%;background:{{ s.cor }}" title="{{ s.rotulo }}: {{ s.total }} ({{ s.pct }}%)"></div>{% endfor %}
+    </div>
+    <ul class="flex flex-col gap-3">
+      {% for s in dash.saude %}
+      <li class="flex items-center gap-3">
+        {% include "icons/_status.html" with cor=s.cor icone=s.icone classe="w-5 h-5" %}
+        <span class="flex-1 text-sm text-ifma-navy">{{ s.rotulo }}</span>
+        <b class="text-sm tabular-nums text-ifma-navy">{{ s.total }}</b>
+        <span class="w-10 text-right text-xs tabular-nums text-ifma-muted">{{ s.pct }}%</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="mt-auto pt-5 text-xs text-ifma-muted">Atenção: entrega prevista em até 30 dias com execução física abaixo de 80%.</p>
+    </div>
+    <div class="mt-6 pt-5 border-t border-ifma-line lg:mt-0 lg:pt-0 lg:border-t-0 lg:border-l lg:pl-10">
+      <h2 class="font-display font-bold text-lg text-ifma-navy">Maiores atrasos em relação ao prazo</h2>
+      <p class="text-[13px] text-ifma-muted mb-4">avanço físico abaixo do prazo decorrido</p>
+      <ul class="flex flex-col gap-3">
+        {% for p in dash.maiores_desvios %}
+        <li class="flex items-start gap-3">
+          {% include "icons/_status.html" with cor=p.saude.cor icone=p.saude.icone classe="w-4 h-4 mt-0.5" %}
+          <div class="flex-1 min-w-0">
+            <b class="block text-sm text-ifma-navy leading-snug">{{ p.titulo }}</b>
+            <span class="block text-xs text-ifma-muted">{{ p.campus }} · avanço {{ p.execucao }}% com {{ p.decorrido }}% do prazo</span>
+          </div>
+          <b class="text-sm tabular-nums text-ifma-navy whitespace-nowrap" title="pontos percentuais abaixo do ritmo esperado">−{{ p.atraso_pp }} p.p.</b>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </article>
+</div>
+
+{# Barras: etapa, eixo, fonte #}
+<div class="grid lg:grid-cols-3 gap-5 mb-5">
+  <article class="bg-white border border-ifma-line rounded-[20px] p-6">
+    <h2 class="font-display font-bold text-lg text-ifma-navy">Projetos por etapa</h2>
+    <p class="text-[13px] text-ifma-muted mb-4">da prospecção à transferência</p>
+    <ul class="flex flex-col gap-3">
+      {% for b in dash.etapas %}
+      <li class="barra-linha" title="{{ b.rotulo }}: {{ b.texto }} projetos">
+        <span class="block text-[13px] text-ifma-navy mb-1">{{ b.rotulo }}</span>
+        <div class="flex items-center gap-2"><div class="barra-fill h-3.5 rounded-r-[4px] bg-ifma-green" style="width:calc((100% - 5.5rem) * {{ b.largura }} / 100)"></div><b class="text-sm tabular-nums text-ifma-navy whitespace-nowrap">{{ b.texto }}</b></div>
+      </li>
+      {% endfor %}
+    </ul>
+  </article>
+  <article class="bg-white border border-ifma-line rounded-[20px] p-6">
+    <h2 class="font-display font-bold text-lg text-ifma-navy">Projetos em execução por eixo</h2>
+    <p class="text-[13px] text-ifma-muted mb-4">eixos da Política de Inovação</p>
+    <ul class="flex flex-col gap-3">
+      {% for b in dash.eixos %}
+      <li class="barra-linha" title="{{ b.rotulo }}: {{ b.texto }} projetos">
+        <span class="block text-[13px] text-ifma-navy mb-1">{{ b.rotulo }}</span>
+        <div class="flex items-center gap-2"><div class="barra-fill h-3.5 rounded-r-[4px] bg-ifma-green" style="width:calc((100% - 5.5rem) * {{ b.largura }} / 100)"></div><b class="text-sm tabular-nums text-ifma-navy whitespace-nowrap">{{ b.texto }}</b></div>
+      </li>
+      {% endfor %}
+    </ul>
+  </article>
+  <article class="bg-white border border-ifma-line rounded-[20px] p-6">
+    <h2 class="font-display font-bold text-lg text-ifma-navy">Recursos captados por fonte</h2>
+    <p class="text-[13px] text-ifma-muted mb-4">total de {{ dash.kpis.captado }} no ciclo</p>
+    <ul class="flex flex-col gap-3">
+      {% for b in dash.fontes %}
+      <li class="barra-linha" title="{{ b.rotulo }}: {{ b.texto }}">
+        <span class="block text-[13px] text-ifma-navy mb-1">{{ b.rotulo }}</span>
+        <div class="flex items-center gap-2"><div class="barra-fill h-3.5 rounded-r-[4px] bg-ifma-green" style="width:calc((100% - 5.5rem) * {{ b.largura }} / 100)"></div><b class="text-sm tabular-nums text-ifma-navy whitespace-nowrap">{{ b.texto }}</b></div>
+      </li>
+      {% endfor %}
+    </ul>
+  </article>
+</div>
+
+{# Tabela de projetos #}
+<article class="bg-white border border-ifma-line rounded-[20px] p-6">
+  <div class="flex flex-wrap items-baseline justify-between gap-3 mb-4">
+    <h2 class="font-display font-bold text-lg text-ifma-navy">Projetos em execução</h2>
+    <span class="text-[13px] text-ifma-muted">8 de {{ dash.kpis.ativos }} · ordenados por entrega</span>
+  </div>
+  <div class="overflow-x-auto border border-ifma-line rounded-[14px]">
+    <table class="w-full min-w-[1000px] text-sm">
+      <thead>
+        <tr class="bg-ifma-paper text-[11px] font-bold uppercase tracking-[.08em] text-ifma-muted text-left">
+          <th scope="col" class="px-3 py-3 w-[27%] border-b border-ifma-line">Projeto</th>
+          <th scope="col" class="px-3 py-3 w-[11%] border-b border-ifma-line">Campus</th>
+          <th scope="col" class="px-3 py-3 w-[11%] border-b border-ifma-line">Parceiro</th>
+          <th scope="col" class="px-3 py-3 w-[15%] border-b border-ifma-line">Avanço físico</th>
+          <th scope="col" class="px-3 py-3 w-[9%] border-b border-ifma-line text-right">Prazo decorrido</th>
+          <th scope="col" class="px-3 py-3 w-[11%] border-b border-ifma-line">Situação</th>
+          <th scope="col" class="px-3 py-3 w-[8%] border-b border-ifma-line">Entrega</th>
+          <th scope="col" class="px-3 py-3 w-[8%] border-b border-ifma-line text-right">Valor</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in dash.projetos %}
+        <tr class="[&:not(:last-child)>*]:border-b [&>*]:border-ifma-line">
+          <th scope="row" class="px-3 py-3 text-left font-normal">
+            <b class="block text-ifma-navy">{{ p.titulo }}</b>
+            <span class="block text-xs text-ifma-muted">{{ p.eixo }}</span>
+          </th>
+          <td class="px-3 py-3 text-ifma-navy">{{ p.campus }}</td>
+          <td class="px-3 py-3 text-ifma-muted">{{ p.parceiro }}</td>
+          <td class="px-3 py-3">
+            <div class="flex items-center gap-2">
+              <div class="flex-1 h-1.5 rounded-full bg-ifma-line"><div class="h-1.5 rounded-full bg-[#1a7fb5]" style="width:{{ p.execucao }}%"></div></div>
+              <b class="w-9 text-right tabular-nums text-ifma-navy">{{ p.execucao }}%</b>
+            </div>
+          </td>
+          <td class="px-3 py-3 text-right tabular-nums text-ifma-navy">{{ p.decorrido }}%</td>
+          <td class="px-3 py-3">
+            <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ifma-navy whitespace-nowrap">{% include "icons/_status.html" with cor=p.saude.cor icone=p.saude.icone %}{{ p.saude.rotulo }}</span>
+          </td>
+          <td class="px-3 py-3 tabular-nums text-ifma-navy">{{ p.entrega }}</td>
+          <td class="px-3 py-3 tabular-nums text-right text-ifma-navy whitespace-nowrap">{{ p.valor }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</article>

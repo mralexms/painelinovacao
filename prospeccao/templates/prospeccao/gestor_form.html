@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}{% if gestor %}Editar gestor{% else %}Cadastrar gestor{% endif %} · IFMA Inova{% endblock %}
+{% block eyebrow %}<a href="{% url 'atores' %}#gestores" class="hover:text-ifma-green">Atores e governança</a> <span class="text-[#a6b0a9] mx-1.5">/</span> <b class="text-ifma-navy font-semibold">{% if gestor %}Editar gestor{% else %}Cadastrar gestor{% endif %}</b>{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl">
+  <a href="{% url 'atores' %}#gestores" class="inline-flex items-center gap-1 text-sm font-semibold text-ifma-green hover:text-ifma-green-dark mb-4">← Voltar a Atores e governança</a>
+  <span class="block font-display font-bold text-xs uppercase tracking-[.12em] text-ifma-green mb-2">Gestores de inovação</span>
+  <h1 class="font-display font-extrabold text-3xl text-ifma-navy tracking-[-0.02em]">{% if gestor %}{{ gestor.nome }}{% else %}Cadastrar gestor de inovação{% endif %}</h1>
+  <p class="text-base leading-relaxed text-ifma-muted mt-2 mb-6">Cada campus tem um gestor titular e pode ter substitutos. Quando alguém deixar a função, desmarque "Ativo" em vez de apagar o cadastro, para manter o histórico.</p>
+
+  <form method="post" novalidate class="bg-white border border-ifma-line rounded-[20px] p-7">
+    {% csrf_token %}
+    <div class="grid sm:grid-cols-2 gap-x-5 gap-y-4">
+      {% for field in form %}
+      <div class="{% if field.name == 'nome' or field.name == 'lotacao' %}sm:col-span-2{% endif %}{% if field.name == 'ativo' %} flex items-start gap-3 sm:col-span-2{% endif %}">
+        {% if field.name == 'ativo' %}
+        {{ field }}
+        <div>
+          <label for="{{ field.id_for_label }}" class="block text-[13px] font-semibold text-ifma-navy">Ativo</label>
+          <p class="text-xs text-ifma-muted">{{ field.help_text }}</p>
+        </div>
+        {% else %}
+        <label for="{{ field.id_for_label }}" class="block text-[13px] font-semibold text-ifma-navy">{{ field.label|capfirst }}{% if field.field.required %} <span class="text-ifma-red" aria-hidden="true">*</span>{% endif %}</label>
+        {{ field }}
+        {% if field.errors %}<p class="mt-1 text-xs font-semibold text-ifma-red">{{ field.errors|join:" " }}</p>
+        {% elif field.help_text %}<p class="mt-1 text-xs text-ifma-muted">{{ field.help_text }}</p>{% endif %}
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="flex flex-wrap gap-2 mt-7 pt-5 border-t border-ifma-line">
+      <button type="submit" class="h-11 px-5 rounded-[10px] bg-ifma-green hover:bg-ifma-green-dark text-white text-sm font-semibold">Salvar</button>
+      <a href="{% url 'atores' %}#gestores" class="inline-flex items-center h-11 px-4 rounded-[10px] border border-[#c9d0c8] text-ifma-navy text-sm font-semibold hover:border-ifma-green">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

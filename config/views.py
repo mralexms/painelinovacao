@@ -1,17 +1,16 @@
 from django.contrib.auth.decorators import login_required
+from django.db.models import Prefetch
 from django.shortcuts import render
 
-from eixos.models import Eixo
-from planos_de_acao.models import PlanoDeAcao
+from prospeccao.models import Campus, GestorInovacao
+
+from .certificacao import certificacao_campi
+from .projetos_mock import dashboard_projetos
 
 
 @login_required
 def home(request):
-    context = {
-        "total_eixos": Eixo.objects.count(),
-        "total_planos": PlanoDeAcao.objects.count(),
-    }
-    return render(request, "home.html", context)
+    return render(request, "home.html", {"cert": certificacao_campi()})
 
 
 @login_required
@@ -21,12 +20,33 @@ def estrategia(request):
 
 @login_required
 def projetos(request):
-    return render(request, "projetos.html")
+    return render(request, "projetos.html", {"dash": dashboard_projetos()})
 
 
 @login_required
 def atores(request):
-    return render(request, "atores.html")
+    campi = list(
+        Campus.objects.filter(ativo=True).prefetch_related(
+            Prefetch(
+                "gestores",
+                # "-funcao": titular antes de substituto
+                queryset=GestorInovacao.objects.filter(ativo=True).order_by("-funcao", "nome"),
+                to_attr="gestores_ativos",
+            )
+        )
+    )
+    com_gestor = [c for c in campi if c.gestores_ativos]
+    sem_gestor = [c for c in campi if not c.gestores_ativos]
+    return render(
+        request,
+        "atores.html",
+        {
+            "campi_com_gestor": com_gestor,
+            "campi_sem_gestor": sem_gestor,
+            "total_campi": len(campi),
+            "cobertura": round(100 * len(com_gestor) / len(campi)) if campi else 0,
+        },
+    )
 
 
 DELIVERABLES = [

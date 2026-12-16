@@ -4,7 +4,7 @@ import { Award, FileCheck2, FlaskConical, ShieldCheck } from "lucide-react";
 type Datum = { name: string; value: number };
 type ChartData = { porTipo: Datum[]; porStatus: Datum[]; porAno: Datum[]; porCampus: Datum[] };
 
-const COLORS = ["#176b87", "#1c8d6e", "#7b5ea7", "#d17c35", "#b5485f", "#c89b3c"];
+const COLORS = ["#0f3d5c", "#1e7f45", "#c89b3c", "#3f8fb0", "#7cc08f", "#8a5226"];
 
 function Metric({ icon: Icon, label, value, detail }: { icon: typeof Award; label: string; value: number; detail: string }) {
   return (
@@ -53,11 +53,11 @@ export default function PIDashboard({ data, totals }: { data: ChartData; totals:
             <div className="bar-chart">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.porStatus} layout="vertical" margin={{ left: 8, right: 18 }}>
-                  <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#dfe7eb" />
+                  <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e1e5e0" />
                   <XAxis type="number" hide />
-                  <YAxis type="category" dataKey="name" width={140} tick={{ fontSize: 11, fill: "#41545b" }} axisLine={false} tickLine={false} />
+                  <YAxis type="category" dataKey="name" width={140} tick={{ fontSize: 11, fill: "#56626b" }} axisLine={false} tickLine={false} />
                   <Tooltip />
-                  <Bar dataKey="value" fill="#176b87" radius={[0, 7, 7, 0]} />
+                  <Bar dataKey="value" fill="#0f3d5c" radius={[0, 7, 7, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -72,11 +72,11 @@ export default function PIDashboard({ data, totals }: { data: ChartData; totals:
             <div className="bar-chart">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.porAno} margin={{ left: 0, right: 8 }}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#dfe7eb" />
-                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#41545b" }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e1e5e0" />
+                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#56626b" }} axisLine={false} tickLine={false} />
                   <YAxis hide />
                   <Tooltip />
-                  <Bar dataKey="value" fill="#1c8d6e" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="value" fill="#1e7f45" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -89,9 +89,9 @@ export default function PIDashboard({ data, totals }: { data: ChartData; totals:
             <div className="bar-chart">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.porCampus} layout="vertical" margin={{ left: 8, right: 18 }}>
-                  <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#dfe7eb" />
+                  <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e1e5e0" />
                   <XAxis type="number" hide />
-                  <YAxis type="category" dataKey="name" width={120} tick={{ fontSize: 11, fill: "#41545b" }} axisLine={false} tickLine={false} />
+                  <YAxis type="category" dataKey="name" width={120} tick={{ fontSize: 11, fill: "#56626b" }} axisLine={false} tickLine={false} />
                   <Tooltip />
                   <Bar dataKey="value" fill="#c89b3c" radius={[0, 7, 7, 0]} />
                 </BarChart>

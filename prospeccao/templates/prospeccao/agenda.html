@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}Agenda de prospecção · IFMA Inova{% endblock %}
+{% block eyebrow %}Política de Inovação <span class="text-[#a6b0a9] mx-1.5">/</span> <b class="text-ifma-navy font-semibold">Agenda de prospecção</b>{% endblock %}
+
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+  <div class="max-w-3xl">
+    <span class="block font-display font-bold text-xs uppercase tracking-[.12em] text-ifma-green mb-2">Conectar campus e território</span>
+    <h1 class="font-display font-extrabold text-4xl text-ifma-navy tracking-[-0.02em] leading-tight">Agenda de prospecção</h1>
+    <p class="text-base leading-relaxed text-ifma-muted mt-2">Cada campus registra as visitas que fará a empresas e organizações e os horários em que pode receber possíveis parceiros.</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <a href="{% url 'prospeccao:visita_nova' %}{% if campus %}?campus={{ campus.pk }}{% endif %}" class="inline-flex items-center gap-2 h-11 px-4 rounded-[10px] bg-ifma-green hover:bg-ifma-green-dark text-white text-sm font-semibold">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova visita
+    </a>
+    <a href="{% url 'prospeccao:disponibilidade_nova' %}{% if campus %}?campus={{ campus.pk }}{% endif %}" class="inline-flex items-center gap-2 h-11 px-4 rounded-[10px] bg-white border border-[#c9d0c8] hover:border-ifma-green text-ifma-navy text-sm font-semibold">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova disponibilidade
+    </a>
+  </div>
+</div>
+
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+  <div class="bg-white border border-ifma-line rounded-2xl p-5">
+    <span class="block text-[13px] font-semibold text-ifma-muted">Visitas planejadas</span>
+    <strong class="block text-4xl font-bold tracking-[-0.02em] tabular-nums text-ifma-navy mt-2">{{ kpis.planejadas }}</strong>
+    <span class="block text-xs text-ifma-muted mt-1">a partir de hoje</span>
+  </div>
+  <div class="bg-white border border-ifma-line rounded-2xl p-5">
+    <span class="block text-[13px] font-semibold text-ifma-muted">Visitas realizadas</span>
+    <strong class="block text-4xl font-bold tracking-[-0.02em] tabular-nums text-ifma-navy mt-2">{{ kpis.realizadas }}</strong>
+    <span class="block text-xs text-ifma-muted mt-1">com resultado registrado</span>
+  </div>
+  <div class="bg-white border border-ifma-line rounded-2xl p-5">
+    <span class="block text-[13px] font-semibold text-ifma-muted">Horários para receber parceiros</span>
+    <strong class="block text-4xl font-bold tracking-[-0.02em] tabular-nums text-ifma-navy mt-2">{{ kpis.disponibilidades }}</strong>
+    <span class="block text-xs text-ifma-muted mt-1">a partir de hoje</span>
+  </div>
+  <div class="bg-white border border-ifma-line rounded-2xl p-5">
+    <span class="block text-[13px] font-semibold text-ifma-muted">{% if campus %}Campus selecionado{% else %}Campi com registros{% endif %}</span>
+    <strong class="block text-4xl font-bold tracking-[-0.02em] tabular-nums text-ifma-navy mt-2">{% if campus %}<span class="text-2xl">{{ campus.nome }}</span>{% else %}{{ kpis.campi_ativos }}<span class="text-lg text-ifma-muted font-semibold"> / {{ campi|length }}</span>{% endif %}</strong>
+    <span class="block text-xs text-ifma-muted mt-1">{% if campus %}filtro ativo{% else %}visitas ou disponibilidades{% endif %}</span>
+  </div>
+</div>
+
+<div class="flex flex-wrap gap-5 items-start">
+  <section class="flex-[2_1_640px] min-w-0 bg-white border border-ifma-line rounded-[20px] p-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div class="flex items-center gap-2">
+        <a href="{{ mes_anterior }}" class="grid place-items-center w-9 h-9 rounded-lg border border-ifma-line hover:border-ifma-green text-ifma-navy" aria-label="Mês anterior">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </a>
+        <h2 class="font-display font-bold text-xl text-ifma-navy min-w-[11rem] text-center">{{ mes_nome }}</h2>
+        <a href="{{ mes_seguinte }}" class="grid place-items-center w-9 h-9 rounded-lg border border-ifma-line hover:border-ifma-green text-ifma-navy" aria-label="Próximo mês">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <a href="{{ mes_atual }}" class="ml-1 text-sm font-semibold text-ifma-green hover:text-ifma-green-dark">Hoje</a>
+      </div>
+      <form method="get" class="flex items-center gap-2">
+        <input type="hidden" name="mes" value="{{ mes_param }}">
+        <label for="filtro-campus" class="text-[13px] font-semibold text-ifma-muted">Campus</label>
+        <select id="filtro-campus" name="campus" onchange="this.form.submit()" class="h-9 rounded-lg border border-[#c9d0c8] bg-white px-2.5 text-sm text-ifma-navy focus:border-ifma-green focus:outline-none">
+          <option value="">Todos os campi</option>
+          {% for c in campi %}<option value="{{ c.pk }}" {% if campus and campus.pk == c.pk %}selected{% endif %}>{{ c.nome }}</option>{% endfor %}
+        </select>
+        <noscript><button type="submit" class="h-9 px-3 rounded-lg bg-ifma-green text-white text-sm font-semibold">Filtrar</button></noscript>
+      </form>
+    </div>
+
+    <div class="flex flex-wrap gap-4 mb-3 text-xs text-ifma-muted">
+      <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-ifma-petroleo"></span>Visita a empresa</span>
+      <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-ifma-green"></span>Disponível para receber parceiros</span>
+      <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#a6b0a9]"></span>Cancelada</span>
+    </div>
+
+    <div class="border border-ifma-line rounded-[14px] overflow-hidden">
+      <div class="grid grid-cols-7 bg-ifma-paper border-b border-ifma-line">
+        {% for d in dias_semana %}<div class="px-2 py-2 text-[11px] font-bold uppercase tracking-[.08em] text-ifma-muted text-center">{{ d }}</div>{% endfor %}
+      </div>
+      {% for semana in semanas %}
+      <div class="grid grid-cols-7 {% if not forloop.last %}border-b border-ifma-line{% endif %}">
+        {% for dia in semana %}
+        <div class="group min-h-[104px] p-1.5 flex flex-col gap-1 {% if not forloop.last %}border-r border-ifma-line{% endif %} {% if dia.fora %}bg-[#fafbf8]{% endif %}">
+          <div class="flex items-center justify-between">
+            <span class="grid place-items-center w-6 h-6 rounded-full text-xs font-semibold tabular-nums {% if dia.hoje %}bg-ifma-green text-white{% elif dia.fora %}text-[#a6b0a9]{% else %}text-ifma-navy{% endif %}">{{ dia.data.day }}</span>
+            <a href="{% url 'prospeccao:visita_nova' %}?data={{ dia.data|date:'Y-m-d' }}{% if campus %}&campus={{ campus.pk }}{% endif %}" class="opacity-0 group-hover:opacity-100 focus:opacity-100 grid place-items-center w-6 h-6 rounded-md text-ifma-muted hover:bg-ifma-green-soft hover:text-ifma-green" aria-label="Nova visita em {{ dia.data|date:'d/m' }}" title="Nova visita neste dia">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </a>
+          </div>
+          {% for ev in dia.eventos|slice:":3" %}
+          {% if ev.tipo == "visita" %}
+          <a href="{% url 'prospeccao:visita_editar' ev.obj.pk %}" title="{{ ev.obj.campus }} → {{ ev.obj.organizacao }} · {{ ev.obj.get_status_display }}" class="block line-clamp-2 break-words rounded-md px-1.5 py-1 text-[11px] font-semibold leading-tight {% if ev.obj.status == 'cancelada' %}bg-[#eef0eb] text-[#7a847e] line-through{% elif ev.obj.status == 'realizada' %}bg-[#e3eef4] text-ifma-petroleo{% else %}bg-ifma-petroleo text-white{% endif %}">{% if ev.obj.status == 'realizada' %}✓ {% endif %}{% if ev.obj.hora %}{{ ev.obj.hora|time:"H:i" }} {% endif %}{{ ev.obj.organizacao }}</a>
+          {% else %}
+          <a href="{% url 'prospeccao:disponibilidade_editar' ev.obj.pk %}" title="{{ ev.obj.campus }} recebe parceiros · {{ ev.obj.local }}" class="block line-clamp-2 break-words rounded-md px-1.5 py-1 text-[11px] font-semibold leading-tight bg-ifma-green-soft text-ifma-green border border-ifma-green/25">{{ ev.obj.hora_inicio|time:"H:i" }} {{ ev.obj.campus }}</a>
+          {% endif %}
+          {% endfor %}
+          {% if dia.eventos|length > 3 %}<span class="px-1.5 text-[11px] font-semibold text-ifma-muted">+{{ dia.eventos|length|add:"-3" }} mais</span>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="flex-[1_1_320px] min-w-0 flex flex-col gap-5">
+    <section class="bg-white border border-ifma-line rounded-[20px] p-6">
+      <h2 class="font-display font-bold text-lg text-ifma-navy mb-4">Próximas visitas</h2>
+      {% if proximas_visitas %}
+      <ul class="flex flex-col divide-y divide-ifma-line">
+        {% for v in proximas_visitas %}
+        <li>
+          <a href="{% url 'prospeccao:visita_editar' v.pk %}" class="flex gap-3 py-3 group">
+            <span class="shrink-0 w-12 rounded-lg bg-ifma-petroleo text-white text-center py-1.5">
+              <span class="block text-lg font-bold leading-none tabular-nums">{{ v.data|date:"d" }}</span>
+              <span class="block text-[10px] uppercase tracking-wider mt-0.5">{{ v.data|date:"M" }}</span>
+            </span>
+            <span class="min-w-0">
+              <b class="block text-sm text-ifma-navy group-hover:text-ifma-green truncate">{{ v.organizacao }}</b>
+              <span class="block text-[13px] text-ifma-muted truncate">{{ v.campus }} · {{ v.municipio }}{% if v.hora %} · {{ v.hora|time:"H:i" }}{% endif %}</span>
+              <span class="block text-xs text-ifma-muted truncate">{{ v.get_setor_display }}</span>
+            </span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="text-sm text-ifma-muted">Nenhuma visita planejada{% if campus %} para {{ campus.nome }}{% endif %}. <a href="{% url 'prospeccao:visita_nova' %}{% if campus %}?campus={{ campus.pk }}{% endif %}" class="font-semibold text-ifma-green">Registrar a primeira →</a></p>
+      {% endif %}
+    </section>
+
+    <section class="bg-white border border-ifma-line rounded-[20px] p-6">
+      <h2 class="font-display font-bold text-lg text-ifma-navy mb-1">Campus de portas abertas</h2>
+      <p class="text-[13px] text-ifma-muted mb-3">Horários em que os campi recebem empresas e parceiros.</p>
+      {% if disponibilidades %}
+      <ul class="flex flex-col divide-y divide-ifma-line">
+        {% for d in disponibilidades %}
+        <li>
+          <a href="{% url 'prospeccao:disponibilidade_editar' d.pk %}" class="flex gap-3 py-3 group">
+            <span class="shrink-0 w-12 rounded-lg bg-ifma-green-soft text-ifma-green text-center py-1.5">
+              <span class="block text-lg font-bold leading-none tabular-nums">{{ d.data|date:"d" }}</span>
+              <span class="block text-[10px] uppercase tracking-wider mt-0.5">{{ d.data|date:"M" }}</span>
+            </span>
+            <span class="min-w-0">
+              <b class="block text-sm text-ifma-navy group-hover:text-ifma-green truncate">{{ d.campus }} · {{ d.local }}</b>
+              <span class="block text-[13px] text-ifma-muted">{{ d.hora_inicio|time:"H:i" }}–{{ d.hora_fim|time:"H:i" }} · {{ d.vagas }} vaga{{ d.vagas|pluralize }}</span>
+              <span class="block text-xs text-ifma-muted line-clamp-2">{{ d.temas }}</span>
+            </span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="text-sm text-ifma-muted">Nenhum horário disponível{% if campus %} para {{ campus.nome }}{% endif %}. <a href="{% url 'prospeccao:disponibilidade_nova' %}{% if campus %}?campus={{ campus.pk }}{% endif %}" class="font-semibold text-ifma-green">Abrir um horário →</a></p>
+      {% endif %}
+    </section>
+  </div>
+</div>
+
+{% if visitas_realizadas %}
+<section class="mt-5 bg-white border border-ifma-line rounded-[20px] p-6">
+  <h2 class="font-display font-bold text-lg text-ifma-navy mb-4">Resultados das últimas visitas</h2>
+  <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+    {% for v in visitas_realizadas %}
+    <a href="{% url 'prospeccao:visita_editar' v.pk %}" class="block rounded-2xl bg-ifma-paper p-4 hover:ring-1 hover:ring-ifma-green/40">
+      <span class="text-xs font-semibold text-ifma-green">✓ {{ v.data|date:"d/m/Y" }} · {{ v.campus }}</span>
+      <b class="block text-sm text-ifma-navy mt-1">{{ v.organizacao }}</b>
+      <p class="text-[13px] text-ifma-muted mt-1 line-clamp-3">{{ v.resultado }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

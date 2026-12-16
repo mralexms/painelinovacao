@@ -1,47 +1,74 @@
 {% extends "base.html" %}
 
-{% block eyebrow %}Governança colaborativa{% endblock %}
+{% block eyebrow %}Política de Inovação <span class="text-[#a6b0a9] mx-1.5">/</span> <b class="text-ifma-navy font-semibold">Atores e governança</b>{% endblock %}
 
 {% block content %}
-<div class="mb-7">
-  <span class="font-display font-extrabold text-[11px] uppercase tracking-widest text-ifma-green">Governança colaborativa</span>
-  <h1 class="font-display font-extrabold text-3xl md:text-4xl text-ifma-navy mt-1 mb-2 tracking-tight">Atores e responsabilidades</h1>
-  <p class="text-ifma-muted max-w-2xl">A governança deve preservar a coordenação institucional e distribuir a execução com clareza.</p>
-</div>
-
-<div class="grid md:grid-cols-3 gap-4 mb-5">
-  <article class="bg-white border border-ifma-line rounded-2xl p-6" style="border-top:5px solid var(--color-ifma-navy)">
-    <span class="text-[10px] uppercase tracking-wide font-extrabold text-ifma-muted">Direção estratégica</span>
-    <h2 class="font-display font-bold text-lg text-ifma-navy mt-3 mb-2">Reitoria e instâncias superiores</h2>
-    <p class="text-ifma-muted text-sm">Aprovar prioridades, assegurar alinhamento institucional e remover barreiras estruturais.</p>
-  </article>
-  <article class="bg-white border border-ifma-line rounded-2xl p-6" style="border-top:5px solid var(--color-ifma-green)">
-    <span class="text-[10px] uppercase tracking-wide font-extrabold text-ifma-muted">Coordenação</span>
-    <h2 class="font-display font-bold text-lg text-ifma-navy mt-3 mb-2">Agência IFMA de Inovação</h2>
-    <p class="text-ifma-muted text-sm">Integrar os eixos, orientar fluxos, consolidar dados e apoiar a segurança jurídica.</p>
-  </article>
-  <article class="bg-white border border-ifma-line rounded-2xl p-6" style="border-top:5px solid var(--color-ifma-gold)">
-    <span class="text-[10px] uppercase tracking-wide font-extrabold text-ifma-muted">Execução territorial</span>
-    <h2 class="font-display font-bold text-lg text-ifma-navy mt-3 mb-2">Direções e equipes dos campi</h2>
-    <p class="text-ifma-muted text-sm">Mapear capacidades, articular atores, formular projetos e acompanhar entregas.</p>
-  </article>
-</div>
-
-<article class="bg-white border border-ifma-line rounded-2xl p-6 mb-5">
-  <div class="mb-6">
-    <span class="block font-display font-extrabold text-[11px] uppercase tracking-widest text-ifma-green mb-1">Ecossistema</span>
-    <h2 class="font-display font-bold text-xl text-ifma-navy">Quatro hélices conectadas</h2>
+<div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+  <div class="max-w-3xl">
+    <span class="block font-display font-bold text-xs uppercase tracking-[.12em] text-ifma-green mb-2">Governança colaborativa</span>
+    <h1 class="font-display font-extrabold text-4xl text-ifma-navy tracking-[-0.02em] leading-tight">Gestores de inovação nos campi</h1>
+    <p class="text-base leading-relaxed text-ifma-muted mt-2">Servidores designados em cada campus para articular a política de inovação, a agenda de prospecção e o contato com parceiros.</p>
   </div>
-  <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-3">
-    <div class="bg-ifma-paper rounded-xl p-4"><b class="w-8 h-8 rounded-full bg-ifma-navy text-white grid place-items-center font-display font-extrabold text-xs">A</b><strong class="block text-ifma-navy mt-3 mb-1">Academia</strong><p class="text-xs text-ifma-muted">Conhecimento, talentos, infraestrutura e pesquisa aplicada.</p></div>
-    <div class="bg-ifma-paper rounded-xl p-4"><b class="w-8 h-8 rounded-full bg-ifma-navy text-white grid place-items-center font-display font-extrabold text-xs">P</b><strong class="block text-ifma-navy mt-3 mb-1">Poder público</strong><p class="text-xs text-ifma-muted">Desafios públicos, dados e ambientes de implementação.</p></div>
-    <div class="bg-ifma-paper rounded-xl p-4"><b class="w-8 h-8 rounded-full bg-ifma-navy text-white grid place-items-center font-display font-extrabold text-xs">M</b><strong class="block text-ifma-navy mt-3 mb-1">Mercado</strong><p class="text-xs text-ifma-muted">Demandas produtivas, validação, adoção e investimento.</p></div>
-    <div class="bg-ifma-paper rounded-xl p-4"><b class="w-8 h-8 rounded-full bg-ifma-navy text-white grid place-items-center font-display font-extrabold text-xs">S</b><strong class="block text-ifma-navy mt-3 mb-1">Sociedade</strong><p class="text-xs text-ifma-muted">Problemas, saberes, ativos e validação social.</p></div>
-  </div>
-</article>
-
-<div class="border-l-4 border-ifma-gold bg-amber-50/60 rounded-r-xl px-5 py-4">
-  <strong class="text-ifma-navy">Decisões ainda necessárias</strong>
-  <p class="text-sm text-slate-600 mt-1">Validar a instância coordenadora, a composição do comitê de priorização, os papéis das Pró-Reitorias e o fluxo de análise técnica, administrativa e jurídica.</p>
+  <a href="{% url 'gestores:novo' %}" class="inline-flex items-center gap-2 h-11 px-4 rounded-[10px] bg-ifma-green hover:bg-ifma-green-dark text-white text-sm font-semibold">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Cadastrar gestor
+  </a>
 </div>
+
+<section id="gestores" class="bg-white border border-ifma-line rounded-[20px] p-7 mb-5 scroll-mt-24">
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-2 mb-6">
+    <div class="flex items-baseline gap-2">
+      <strong class="text-4xl font-bold tracking-[-0.02em] tabular-nums text-ifma-navy">{{ campi_com_gestor|length }}</strong>
+      <span class="text-sm text-ifma-muted">de {{ total_campi }} campi com gestor designado</span>
+    </div>
+    <div class="flex-1 min-w-[200px] h-2 rounded-full bg-ifma-line" role="img" aria-label="{{ cobertura }}% dos campi com gestor">
+      <div class="h-2 rounded-full bg-ifma-green" style="width:{{ cobertura }}%"></div>
+    </div>
+    <span class="text-sm font-semibold text-ifma-green tabular-nums">{{ cobertura }}%</span>
+  </div>
+
+  {% if campi_com_gestor %}
+  <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4 mb-6 items-start">
+    {% for campus in campi_com_gestor %}
+    <article class="rounded-2xl border border-ifma-line p-5 flex flex-col gap-4">
+      <h3 class="font-display font-bold text-lg text-ifma-navy">{{ campus.nome }}</h3>
+      {% for g in campus.gestores_ativos %}
+      <div class="flex gap-3 {% if not forloop.first %}pt-4 border-t border-ifma-line{% endif %}">
+        <span class="shrink-0 w-10 h-10 rounded-full grid place-items-center font-bold text-sm {% if g.funcao == 'titular' %}bg-ifma-petroleo text-white{% else %}bg-[#e3eef4] text-ifma-petroleo{% endif %}" aria-hidden="true">{{ g.nome|slice:":1"|upper }}</span>
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <b class="text-sm text-ifma-navy">{{ g.nome }}</b>
+            <span class="text-[11px] font-bold rounded-full px-2 py-0.5 {% if g.funcao == 'titular' %}bg-ifma-green-soft text-ifma-green{% else %}bg-[#eef1f4] text-[#4f5a66]{% endif %}">{{ g.get_funcao_display }}</span>
+          </div>
+          {% if g.lotacao %}<span class="block text-[13px] text-ifma-muted mt-0.5">{{ g.lotacao }}</span>{% endif %}
+          <div class="flex flex-col gap-0.5 mt-2 text-[13px]">
+            {% if g.email %}<a href="mailto:{{ g.email }}" class="text-ifma-green hover:text-ifma-green-dark truncate">{{ g.email }}</a>{% endif %}
+            {% if g.telefone %}<span class="text-ifma-navy">{{ g.telefone }}</span>{% endif %}
+            {% if g.ato_designacao %}<span class="text-xs text-ifma-muted">{{ g.ato_designacao }}{% if g.inicio %} · desde {{ g.inicio|date:"d/m/Y" }}{% endif %}</span>{% endif %}
+          </div>
+        </div>
+        <a href="{% url 'gestores:editar' g.pk %}" class="self-start text-xs font-semibold text-ifma-muted hover:text-ifma-green" aria-label="Editar {{ g.nome }}">Editar</a>
+      </div>
+      {% endfor %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="rounded-2xl border-2 border-dashed border-ifma-line bg-ifma-paper px-6 py-8 text-center mb-6">
+    <b class="block font-display text-ifma-navy">Nenhum gestor cadastrado ainda</b>
+    <p class="text-sm text-ifma-muted mt-1">Cadastre o gestor titular e, se houver, o substituto de cada campus.</p>
+  </div>
+  {% endif %}
+
+  {% if campi_sem_gestor %}
+  <div class="pt-5 border-t border-ifma-line">
+    <span class="block text-[13px] font-semibold text-ifma-navy mb-3">Campi sem gestor designado <span class="text-ifma-muted font-normal">· clique para cadastrar</span></span>
+    <div class="flex flex-wrap gap-2">
+      {% for campus in campi_sem_gestor %}
+      <a href="{% url 'gestores:novo' %}?campus={{ campus.pk }}" class="text-xs font-semibold text-[#4f5a66] bg-[#eef1f4] hover:bg-ifma-green-soft hover:text-ifma-green rounded-full px-3 py-1.5">{{ campus.nome }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>
+
 {% endblock %}

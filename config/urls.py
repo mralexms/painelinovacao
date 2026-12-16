@@ -27,8 +27,10 @@ urlpatterns = [
     path("eixos/", include("eixos.urls")),
     path("planos-de-acao/", include("planos_de_acao.urls")),
     path("propriedade-intelectual/", include("propriedade_intelectual.urls")),
+    path("prospeccao/", include("prospeccao.urls")),
     path("projetos/", projetos, name="projetos"),
     path("atores/", atores, name="atores"),
+    path("atores/gestores/", include("prospeccao.urls_gestores")),
     path("entregaveis/", entregaveis, name="entregaveis"),
     path(
         "observatorio-territorial/",

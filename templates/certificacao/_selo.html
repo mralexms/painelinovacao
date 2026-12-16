@@ -1,0 +1,17 @@
+{# Selo da certificação. Parâmetros: chave (bronze|prata|ouro|diamante), classe (tamanho). Gradientes em _selo_defs.html. #}
+<svg viewBox="0 0 100 122" class="{{ classe|default:'w-12' }} shrink-0 drop-shadow-sm" role="img" aria-label="Selo {{ chave }}">
+  <path d="M34 78 L24 120 L35 112 L42 121 L50 84 Z" fill="url(#selo-fita-{{ chave }})"/>
+  <path d="M66 78 L76 120 L65 112 L58 121 L50 84 Z" fill="url(#selo-fita-{{ chave }})"/>
+  <polygon points="50.0,4.0 55.4,9.4 61.9,5.6 65.7,12.1 73.0,10.2 75.0,17.5 82.5,17.5 82.5,25.0 89.8,27.0 87.9,34.3 94.4,38.1 90.6,44.6 96.0,50.0 90.6,55.4 94.4,61.9 87.9,65.7 89.8,73.0 82.5,75.0 82.5,82.5 75.0,82.5 73.0,89.8 65.7,87.9 61.9,94.4 55.4,90.6 50.0,96.0 44.6,90.6 38.1,94.4 34.3,87.9 27.0,89.8 25.0,82.5 17.5,82.5 17.5,75.0 10.2,73.0 12.1,65.7 5.6,61.9 9.4,55.4 4.0,50.0 9.4,44.6 5.6,38.1 12.1,34.3 10.2,27.0 17.5,25.0 17.5,17.5 25.0,17.5 27.0,10.2 34.3,12.1 38.1,5.6 44.6,9.4" fill="url(#selo-borda-{{ chave }})"/>
+  <circle cx="50" cy="50" r="34" fill="url(#selo-face-{{ chave }})"/>
+  <circle cx="50" cy="50" r="29" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="2 2.5"/>
+  {% if chave == "diamante" %}
+  <g stroke="#fff" stroke-width="1.6" stroke-linejoin="round">
+    <polygon points="38,44 44,36 56,36 62,44 50,64" fill="#fff" fill-opacity=".9"/>
+    <polyline points="38,44 62,44" fill="none" stroke="#5fc9e8"/>
+    <polyline points="44,36 47,44 50,64 53,44 56,36" fill="none" stroke="#5fc9e8"/>
+  </g>
+  {% else %}
+  <polygon points="50.0,35.0 53.8,44.7 64.3,45.4 56.2,52.0 58.8,62.1 50.0,56.5 41.2,62.1 43.8,52.0 35.7,45.4 46.2,44.7" fill="#fff" fill-opacity=".92"/>
+  {% endif %}
+</svg>

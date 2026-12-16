@@ -1,0 +1,141 @@
+{# Certificação de Inovação dos Campi. Contexto: `cert` (config.certificacao.certificacao_campi). #}
+<section class="mb-6 space-y-6" id="certificacao">
+  {% include "certificacao/_selo_defs.html" %}
+
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div class="max-w-3xl">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="font-display font-bold text-xs uppercase tracking-[.12em] text-ifma-green">Desempenho dos campi</span>
+        <span class="text-xs font-bold text-ifma-amber-text bg-ifma-amber-soft rounded-full px-2.5 py-0.5">Proposta</span>
+      </div>
+      <h1 class="font-display font-extrabold text-4xl text-ifma-navy tracking-[-0.02em] leading-tight">Certificação de Inovação dos Campi</h1>
+      <p class="text-base leading-relaxed text-ifma-muted mt-2">Um índice de 0 a 100 combina articulação com o setor produtivo, projetos e propriedade intelectual. O selo Diamante vai para um único campus.</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <span class="text-xs font-bold text-ifma-green bg-ifma-green-soft rounded-full px-3 py-1.5">Visitas · Agenda de prospecção</span>
+      <span class="text-xs font-bold text-ifma-green bg-ifma-green-soft rounded-full px-3 py-1.5">Software e patentes · INPI</span>
+      <span class="text-xs font-bold text-ifma-amber-text bg-white border border-dashed border-[#c9a54b] rounded-full px-3 py-1.5">Projetos e parcerias · simulado</span>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap gap-5">
+    {% if cert.destaque %}
+    {% with c=cert.destaque %}
+    <article class="relative overflow-hidden flex-[1_1_380px] bg-ifma-petroleo text-white rounded-[20px] p-7 flex flex-col gap-6">
+      <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full border-[36px] border-[#5fc9e8]/10" aria-hidden="true"></div>
+      <div class="relative flex items-center gap-5">
+        {% include "certificacao/_selo.html" with chave="diamante" classe="w-20" %}
+        <div class="flex-1 min-w-0">
+          <span class="block text-xs font-bold uppercase tracking-[.1em] text-[#9ee0f2]">Selo Diamante</span>
+          <span class="block font-display font-extrabold text-3xl leading-tight mt-1">{{ c.nome }}</span>
+          <span class="block text-[13px] text-[#c2d6e2] mt-1">1º de {{ cert.total_campi }} campi avaliados</span>
+        </div>
+        <div class="text-right">
+          <strong class="block font-bold text-[52px] leading-none tracking-[-0.03em] tabular-nums">{{ c.indice|floatformat:0 }}</strong>
+          <span class="text-xs text-[#c2d6e2]">índice</span>
+        </div>
+      </div>
+      <ul class="relative flex flex-col gap-3 mt-auto">
+        {% for ind in c.indicadores %}
+        <li>
+          <div class="flex justify-between text-[13px] mb-1.5">
+            <span class="text-[#dbe7ee]">{{ ind.rotulo }}</span>
+            <span class="font-bold tabular-nums">{{ ind.valor }} <span class="font-normal text-[#9fb6c6]">/ meta {{ ind.meta }}</span></span>
+          </div>
+          <div class="h-1.5 rounded-full bg-white/10"><div class="h-1.5 rounded-full bg-[#5fc9e8]" style="width:{{ ind.alcance }}%"></div></div>
+        </li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% endwith %}
+    {% else %}
+    <article class="flex-[1_1_380px] rounded-[20px] p-7 flex flex-col items-center justify-center gap-3 text-center border-2 border-dashed border-[#9ec9da] bg-[#eef8fb]">
+      <div class="opacity-40 grayscale">{% include "certificacao/_selo.html" with chave="diamante" classe="w-20" %}</div>
+      <span class="text-xs font-bold uppercase tracking-[.1em] text-ifma-petroleo">Selo Diamante</span>
+      <b class="font-display font-extrabold text-xl text-ifma-navy">Ainda não conquistado</b>
+      <p class="text-sm text-ifma-muted max-w-sm">O Diamante vai para o campus de maior índice que passar de 85. {% with l=cert.campi.0 %}{% if l %}Hoje quem está mais perto é {{ l.nome }}, com {{ l.indice|floatformat:0 }}.{% endif %}{% endwith %}</p>
+      <a href="{% url 'prospeccao:agenda' %}" class="text-sm font-semibold text-ifma-green hover:text-ifma-green-dark">Registrar visitas na agenda →</a>
+    </article>
+    {% endif %}
+
+    <article class="flex-[1.4_1_520px] bg-white border border-ifma-line rounded-[20px] p-7 flex flex-col gap-5">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 class="font-display font-bold text-xl text-ifma-navy">Distribuição dos selos</h2>
+        <span class="text-xs font-semibold text-[#4f5a66] bg-[#eef1f4] rounded-full px-2.5 py-1">{{ cert.sem_selo }} campi em desenvolvimento</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {% for selo in cert.distribuicao %}
+        <div class="rounded-2xl px-2.5 py-4 flex flex-col items-center gap-1.5 text-center" style="background:{{ selo.fundo }}">
+          {% include "certificacao/_selo.html" with chave=selo.chave classe="w-[52px]" %}
+          <b class="font-display" style="color:{{ selo.cor }}">{{ selo.nome }}</b>
+          <span class="text-[28px] font-bold leading-tight tabular-nums text-ifma-navy">{{ selo.total }}</span>
+          <span class="text-xs" style="color:{{ selo.cor }}">{{ selo.descricao }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="text-xs font-semibold text-ifma-muted">Composição do índice (pontos)</span>
+        <div class="flex h-2.5 rounded-full overflow-hidden gap-0.5">
+          {% for ind in cert.indicadores %}
+          <div style="width:{{ ind.peso }}%;background:{{ ind.cor }}" title="{{ ind.rotulo }}: {{ ind.peso }} pontos, meta {{ ind.meta }}"></div>
+          {% endfor %}
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-ifma-muted">
+          {% for ind in cert.indicadores %}
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-sm" style="background:{{ ind.cor }}"></span>{{ ind.curto }} <b class="text-ifma-navy">{{ ind.peso }}</b> · meta {{ ind.meta }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <article class="bg-white border border-ifma-line rounded-[20px] p-7 flex flex-col gap-4">
+    <div class="flex flex-wrap items-baseline justify-between gap-3">
+      <h2 class="font-display font-bold text-xl text-ifma-navy">Ranking dos campi</h2>
+      <a href="{% url 'propriedade_intelectual:dashboard' %}" class="text-sm font-semibold text-ifma-green hover:text-ifma-green-dark">Ver propriedade intelectual →</a>
+    </div>
+    <div class="overflow-x-auto border border-ifma-line rounded-[14px]">
+      <table class="w-full min-w-[860px] text-sm tabular-nums">
+        <thead>
+          <tr class="bg-ifma-paper text-[11px] font-bold uppercase tracking-[.08em] text-ifma-muted">
+            <th scope="col" class="px-2.5 py-3 w-[5%] border-b border-ifma-line">#</th>
+            <th scope="col" class="px-2.5 py-3 w-[21%] text-left border-b border-ifma-line">Campus</th>
+            {% for ind in cert.indicadores %}
+            <th scope="col" class="px-2.5 py-3 w-[9%] border-b border-ifma-line" title="{{ ind.rotulo }} · meta {{ ind.meta }}">{{ ind.curto }}</th>
+            {% endfor %}
+            <th scope="col" class="px-2.5 py-3 w-[15%] text-left border-b border-ifma-line">Índice</th>
+            <th scope="col" class="px-2.5 py-3 w-[14%] text-left border-b border-ifma-line">Selo</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in cert.campi %}
+          <tr class="{% if c.selo.chave == 'diamante' %}bg-[#eef8fb]{% endif %} [&:not(:last-child)>*]:border-b [&>*]:border-ifma-line">
+            <td class="px-2.5 py-3 text-center font-bold text-ifma-muted">{{ c.posicao }}</td>
+            <th scope="row" class="px-2.5 py-3 text-left font-bold text-ifma-navy whitespace-nowrap">{{ c.nome }}</th>
+            {% for ind in c.indicadores %}
+            <td class="px-2.5 py-3 text-center {% if ind.valor == 0 %}text-[#a6b0a9]{% elif ind.alcance >= 100 %}font-semibold text-ifma-green{% endif %}" title="{{ ind.alcance }}% da meta">{{ ind.valor }}</td>
+            {% endfor %}
+            <td class="px-2.5 py-3">
+              <div class="flex items-center gap-2">
+                <div class="flex-1 h-1.5 rounded-full bg-ifma-line"><div class="h-1.5 rounded-full" style="width:{{ c.indice|floatformat:0 }}%;background:{% if c.selo %}{{ c.selo.barra }}{% else %}#a6b0a9{% endif %}"></div></div>
+                <b class="w-7 text-right text-ifma-navy">{{ c.indice|floatformat:0 }}</b>
+              </div>
+            </td>
+            <td class="px-2.5 py-3">
+              {% if c.selo %}
+              <div class="flex items-center gap-1.5">
+                {% include "certificacao/_selo.html" with chave=c.selo.chave classe="w-5" %}
+                <b class="text-[13px]" style="color:{{ c.selo.cor }}">{{ c.selo.nome }}</b>
+              </div>
+              {% else %}
+              <span class="text-xs font-semibold text-[#4f5a66] bg-[#eef1f4] rounded-full px-2.5 py-1 whitespace-nowrap">Em desenvolvimento</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-ifma-muted">Números em verde atingiram a meta do indicador. Visitas são as realizadas na <a href="{% url 'prospeccao:agenda' %}" class="font-semibold text-ifma-green hover:text-ifma-green-dark">Agenda de prospecção</a>; software e patentes vêm do INPI/NIT-IFMA (acumulado); projetos e parcerias ainda são simulados.</p>
+  </article>
+</section>

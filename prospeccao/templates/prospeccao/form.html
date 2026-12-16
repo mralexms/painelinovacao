@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }} · IFMA Inova{% endblock %}
+{% block eyebrow %}<a href="{% url 'prospeccao:agenda' %}" class="hover:text-ifma-green">Agenda de prospecção</a> <span class="text-[#a6b0a9] mx-1.5">/</span> <b class="text-ifma-navy font-semibold">{{ titulo }}</b>{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl">
+  <a href="{% url 'prospeccao:agenda' %}" class="inline-flex items-center gap-1 text-sm font-semibold text-ifma-green hover:text-ifma-green-dark mb-4">← Voltar à agenda</a>
+  <span class="block font-display font-bold text-xs uppercase tracking-[.12em] {% if tipo == 'visita' %}text-ifma-petroleo{% else %}text-ifma-green{% endif %} mb-2">{% if tipo == 'visita' %}Visita a empresa{% else %}Disponibilidade para receber parceiros{% endif %}</span>
+  <h1 class="font-display font-extrabold text-3xl text-ifma-navy tracking-[-0.02em]">{{ titulo }}</h1>
+  <p class="text-base leading-relaxed text-ifma-muted mt-2 mb-6">{{ descricao }}</p>
+
+  <form method="post" novalidate class="bg-white border border-ifma-line rounded-[20px] p-7">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+    <div class="mb-5 rounded-xl border border-ifma-red/30 bg-[#fdecef] px-4 py-3 text-sm text-ifma-red">{{ form.non_field_errors|join:" " }}</div>
+    {% endif %}
+    <div class="grid sm:grid-cols-2 gap-x-5 gap-y-4">
+      {% for field in form %}
+      <div class="{% if field.name in 'organizacao objetivo resultado temas local' %}sm:col-span-2{% endif %}{% if field.name == 'resultado' %} pt-4 border-t border-ifma-line{% endif %}">
+        <label for="{{ field.id_for_label }}" class="block text-[13px] font-semibold text-ifma-navy">{{ field.label|capfirst }}{% if field.field.required %} <span class="text-ifma-red" aria-hidden="true">*</span>{% endif %}</label>
+        {{ field }}
+        {% if field.errors %}<p class="mt-1 text-xs font-semibold text-ifma-red">{{ field.errors|join:" " }}</p>
+        {% elif field.help_text %}<p class="mt-1 text-xs text-ifma-muted">{{ field.help_text }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-3 mt-7 pt-5 border-t border-ifma-line">
+      <div class="flex gap-2">
+        <button type="submit" class="h-11 px-5 rounded-[10px] bg-ifma-green hover:bg-ifma-green-dark text-white text-sm font-semibold">Salvar na agenda</button>
+        <a href="{% url 'prospeccao:agenda' %}" class="inline-flex items-center h-11 px-4 rounded-[10px] border border-[#c9d0c8] text-ifma-navy text-sm font-semibold hover:border-ifma-green">Cancelar</a>
+      </div>
+      {% if excluir_url %}
+      <button type="submit" form="form-excluir" class="h-11 px-4 rounded-[10px] text-sm font-semibold text-ifma-red hover:bg-[#fdecef]">Excluir</button>
+      {% endif %}
+    </div>
+  </form>
+  {% if excluir_url %}
+  <form id="form-excluir" method="post" action="{{ excluir_url }}" onsubmit="return confirm('Excluir este registro da agenda?');">{% csrf_token %}</form>
+  {% endif %}
+</div>
+{% endblock %}

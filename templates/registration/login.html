@@ -4,14 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Entrar · IFMA Inova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
 </head>
 <body class="h-full antialiased bg-ifma-navy bg-cover bg-center"
-      style="background-image: linear-gradient(to right, rgba(7,42,74,.35), rgba(7,42,74,.92) 65%), url('{% static 'img/login-bg.jpg' %}');">
+      style="background-image: linear-gradient(to right, rgba(11,34,54,.35), rgba(11,34,54,.92) 65%), url('{% static 'img/login-bg.jpg' %}');">
   <div class="flex min-h-screen items-center justify-end px-6 sm:px-16 lg:px-24">
     <div class="w-full max-w-sm">
       <div class="mb-8 flex items-center justify-center gap-3">
-        <div class="h-10 w-10 rounded-xl bg-ifma-gold flex items-center justify-center font-display font-extrabold text-ifma-navy">I</div>
+        <div class="h-10 w-10 rounded-xl bg-ifma-green flex items-center justify-center font-display font-extrabold text-white">I</div>
         <div>
           <p class="font-display font-bold text-white leading-tight">IFMA Inova</p>
           <p class="text-xs text-slate-300 leading-tight">Estratégia institucional</p>
@@ -42,7 +45,7 @@
           </div>
           <input type="hidden" name="next" value="{{ next }}">
           <button type="submit"
-                  class="w-full rounded-lg bg-ifma-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ifma-navy-light">
+                  class="w-full rounded-lg bg-ifma-green px-4 py-2 text-sm font-semibold text-white hover:bg-ifma-green-dark">
             Entrar
           </button>
         </form>
